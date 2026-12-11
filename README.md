@@ -136,7 +136,7 @@ Measured end-to-end (`Client → Node.js API Gateway → Python FastAPI → Post
   - **Locust 5-Terminal Run (`1,510` requests / `1,229` checkouts, 15 users):** `0` failures (`0.00%`), median `130 ms`, p95 `340 ms`, steady-state `45.9 req/s`.
   - **Global Post-Load PostgreSQL Audit:** `3,315` persisted orders, `0` negative stock, `0` duplicates, `0` stuck `IN_PROGRESS` keys, `100%` ledger reconciliation.
 
-See [load-testing/PERFORMANCE_REPORT.md](file:///c:/Users/syedf/OneDrive/Desktop/Devoloper/Retail%20POS/retail-pos-inventory-engine/load-testing/PERFORMANCE_REPORT.md) and charts under [load-testing/results/charts/](file:///c:/Users/syedf/OneDrive/Desktop/Devoloper/Retail%20POS/retail-pos-inventory-engine/load-testing/results/charts/throughput_comparison.png).
+See [load-testing/PERFORMANCE_REPORT.md](load-testing/PERFORMANCE_REPORT.md) and charts under [load-testing/results/charts/](load-testing/results/charts/throughput_comparison.png).
 
 ---
 
@@ -159,9 +159,12 @@ docker compose up --build -d --wait
 cd frontend && npm install && npm run dev
 ```
 
-## Documentation
+## Documentation & Reports
 
-- [Cloud Deployment Plan & Backup Guide](file:///c:/Users/syedf/OneDrive/Desktop/Devoloper/Retail%20POS/retail-pos-inventory-engine/docs/DEPLOYMENT.md)
-- [Security & Production Readiness Review](file:///c:/Users/syedf/OneDrive/Desktop/Devoloper/Retail%20POS/retail-pos-inventory-engine/docs/SECURITY_REVIEW.md)
-- [Portfolio Demo Script & Seed Guide](file:///c:/Users/syedf/OneDrive/Desktop/Devoloper/Retail%20POS/retail-pos-inventory-engine/docs/PORTFOLIO_DEMO.md)
-- [Load Testing & Performance Report](file:///c:/Users/syedf/OneDrive/Desktop/Devoloper/Retail%20POS/retail-pos-inventory-engine/load-testing/PERFORMANCE_REPORT.md)
+- [Architecture & API Documentation](docs/README.md)
+- [Automated Testing & Verification Report](docs/TEST_REPORT.md)
+- [Test Suite Guide](tests/README.md)
+- [Load Testing & Performance Report](load-testing/PERFORMANCE_REPORT.md)
+- [Cloud Deployment Plan & Backup Guide](docs/DEPLOYMENT.md)
+- [Security & Production Readiness Review](docs/SECURITY_REVIEW.md)
+- [Portfolio Demo Script & Seed Guide](docs/PORTFOLIO_DEMO.md)

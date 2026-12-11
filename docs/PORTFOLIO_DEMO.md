@@ -28,6 +28,6 @@ Creates synthetic retail data strictly through the Node.js API Gateway:
 3. **Inventory Audit & Negative Stock Guard (45s):**
    - Open `/inventory`, inspect a product's immutable `inventory_movements` ledger, then attempt an adjustment exceeding available stock to demonstrate the live `409 INSUFFICIENT_STOCK` protection.
 4. **Concurrency & Idempotency Proof (60s):**
-   - Walk through [order_service.py](file:///c:/Users/syedf/OneDrive/Desktop/Devoloper/Retail%20POS/retail-pos-inventory-engine/backend/transaction-engine/app/services/order_service.py) (`INSERT ... ON CONFLICT` idempotency + sorted `SELECT ... FOR UPDATE OF inventory` deadlock prevention) and the verified benchmark results in [load-testing/PERFORMANCE_REPORT.md](file:///c:/Users/syedf/OneDrive/Desktop/Devoloper/Retail%20POS/retail-pos-inventory-engine/load-testing/PERFORMANCE_REPORT.md).
+   - Walk through [order_service.py](../backend/transaction-engine/app/services/order_service.py) (`INSERT ... ON CONFLICT` idempotency + sorted `SELECT ... FOR UPDATE OF inventory` deadlock prevention) and the verified benchmark results in [load-testing/PERFORMANCE_REPORT.md](../load-testing/PERFORMANCE_REPORT.md).
 
 *(Note: Live browser screenshots should be captured directly from your browser once the dashboard is opened at `http://127.0.0.1:5173/` or your deployed Vercel URL.)*

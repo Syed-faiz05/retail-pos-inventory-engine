@@ -44,10 +44,16 @@ To isolate backend throughput from `httpx.AsyncClient` event-loop contention, Lo
 
 ## 3. Artifacts Generated
 
-- Baseline CSV & JSON: [baseline/summary.csv](file:///c:/Users/syedf/OneDrive/Desktop/Devoloper/Retail%20POS/retail-pos-inventory-engine/load-testing/results/baseline/summary.csv), [baseline/results.json](file:///c:/Users/syedf/OneDrive/Desktop/Devoloper/Retail%20POS/retail-pos-inventory-engine/load-testing/results/baseline/results.json)
-- Optimized CSV & JSON: [optimized/summary.csv](file:///c:/Users/syedf/OneDrive/Desktop/Devoloper/Retail%20POS/retail-pos-inventory-engine/load-testing/results/optimized/summary.csv), [optimized/results.json](file:///c:/Users/syedf/OneDrive/Desktop/Devoloper/Retail%20POS/retail-pos-inventory-engine/load-testing/results/optimized/results.json)
-- Locust CSV Stats: [locust_stats.csv](file:///c:/Users/syedf/OneDrive/Desktop/Devoloper/Retail%20POS/retail-pos-inventory-engine/load-testing/results/locust_stats.csv)
-- Charts: [throughput_comparison.png](file:///c:/Users/syedf/OneDrive/Desktop/Devoloper/Retail%20POS/retail-pos-inventory-engine/load-testing/results/charts/throughput_comparison.png), [latency_percentiles.png](file:///c:/Users/syedf/OneDrive/Desktop/Devoloper/Retail%20POS/retail-pos-inventory-engine/load-testing/results/charts/latency_percentiles.png), [latency_distribution.png](file:///c:/Users/syedf/OneDrive/Desktop/Devoloper/Retail%20POS/retail-pos-inventory-engine/load-testing/results/charts/latency_distribution.png)
+- Baseline CSV & JSON: [baseline/summary.csv](results/baseline/summary.csv), [baseline/results.json](results/baseline/results.json)
+- Optimized CSV & JSON: [optimized/summary.csv](results/optimized/summary.csv), [optimized/results.json](results/optimized/results.json)
+- Locust CSV Stats: [locust_stats.csv](results/locust_stats.csv)
+- Charts: [throughput_comparison.png](results/charts/throughput_comparison.png), [latency_percentiles.png](results/charts/latency_percentiles.png), [latency_distribution.png](results/charts/latency_distribution.png)
+
+### Visual Charts
+
+![Throughput Comparison](results/charts/throughput_comparison.png)
+![Latency Percentiles](results/charts/latency_percentiles.png)
+![Latency Distribution](results/charts/latency_distribution.png)
 
 ---
 

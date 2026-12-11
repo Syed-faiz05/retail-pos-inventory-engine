@@ -28,7 +28,7 @@
    ```
 
 ### Step 2: Deploy Python Transaction Engine (Render / Railway)
-1. Deploy using [render.yaml](file:///c:/Users/syedf/OneDrive/Desktop/Devoloper/Retail%20POS/retail-pos-inventory-engine/render.yaml) (`retail-pos-transaction-engine`, Docker context `.`, Dockerfile `backend/transaction-engine/Dockerfile`).
+1. Deploy using [render.yaml](../render.yaml) (`retail-pos-transaction-engine`, Docker context `.`, Dockerfile `backend/transaction-engine/Dockerfile`).
 2. Configure secret env vars (`APP_ENV=production`, `DATABASE_URL`, `INTERNAL_API_TOKEN`, `WEB_CONCURRENCY=2`, `DB_POOL_SIZE=5`, `DB_MAX_OVERFLOW=5`).
 3. Verify `GET https://<engine-host>/health` returns `200 OK` and `GET https://<engine-host>/api/v1/products` *without* `X-Internal-Token` returns `403 FORBIDDEN`.
 
@@ -45,10 +45,10 @@
 ### Step 4: Deploy React Dashboard (Vercel)
 1. Connect `frontend/` root directory on Vercel (Framework Preset: Vite).
 2. Set build-time env var `VITE_API_GATEWAY_URL=https://<gateway-host>`.
-3. [frontend/vercel.json](file:///c:/Users/syedf/OneDrive/Desktop/Devoloper/Retail%20POS/retail-pos-inventory-engine/frontend/vercel.json) handles SPA route rewrites so browser refreshes on `/inventory`, `/orders`, `/terminals`, and `/analytics` work cleanly.
+3. [frontend/vercel.json](../frontend/vercel.json) handles SPA route rewrites so browser refreshes on `/inventory`, `/orders`, `/terminals`, and `/analytics` work cleanly.
 
 ### Step 5: Seed Synthetic Demo Data (Optional)
-Run [database/seeds/demo_seed.py](file:///c:/Users/syedf/OneDrive/Desktop/Devoloper/Retail%20POS/retail-pos-inventory-engine/database/seeds/demo_seed.py) against the Gateway URL:
+Run [database/seeds/demo_seed.py](../database/seeds/demo_seed.py) against the Gateway URL:
 ```bash
 ./.venv/bin/python database/seeds/demo_seed.py --gateway-url https://<gateway-host>
 ```
