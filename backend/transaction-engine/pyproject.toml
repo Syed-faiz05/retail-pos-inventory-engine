@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retail-pos-transaction-engine"
+version = "0.1.0"
+description = "FastAPI + SQLAlchemy 2.x Transaction Engine for Retail POS & Inventory Synchronization"
+requires-python = ">=3.11"
+dependencies = [
+  "alembic>=1.14.0,<2.0.0",
+  "fastapi>=0.115.0,<1.0.0",
+  "psycopg[binary]>=3.2.4,<4.0.0",
+  "pydantic-settings>=2.7.0,<3.0.0",
+  "sqlalchemy>=2.0.36,<3.0.0",
+  "uvicorn[standard]>=0.34.0,<1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx>=0.28.1,<1.0.0",
+  "pytest>=8.3.4,<9.0.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v --strict-markers"
+markers = [
+  "postgres: integration tests that require a live PostgreSQL instance via POSTGRES_TEST_URL",
+]

@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  api-gateway:
+    name: Node.js API Gateway (Lint, Typecheck, Tests)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend/api-gateway
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: backend/api-gateway/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run build
+      - run: npm test
+
+  frontend:
+    name: React Dashboard (Typecheck & Build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+        env:
+          VITE_API_GATEWAY_URL: https://example-gateway.invalid
+      - name: Verify no localhost URL in production bundle
+        run: "! grep -rn 'localhost:3000\\|127\\.0\\.0\\.1:3000' dist/"
+
+  transaction-engine:
+    name: Python Transaction Engine (Pytest & Alembic)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: retail_pos_ci
+          POSTGRES_USER: pos_ci_user
+          POSTGRES_PASSWORD: ci_test_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Python dependencies
+        working-directory: backend/transaction-engine
+        run: pip install -e ".[dev]"
+      - name: Run Alembic migrations against CI PostgreSQL
+        working-directory: backend/transaction-engine
+        env:
+          DATABASE_URL: postgresql+psycopg://pos_ci_user:ci_test_password@localhost:5432/retail_pos_ci
+        run: alembic upgrade head
+      - name: Run complete Pytest suite including live PostgreSQL tests
+        working-directory: backend/transaction-engine
+        env:
+          DATABASE_URL: postgresql+psycopg://pos_ci_user:ci_test_password@localhost:5432/retail_pos_ci
+          POSTGRES_TEST_URL: postgresql+psycopg://pos_ci_user:ci_test_password@localhost:5432/retail_pos_ci
+        run: pytest -v

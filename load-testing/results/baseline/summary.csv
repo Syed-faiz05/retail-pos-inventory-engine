@@ -1,0 +1,7 @@
+scenario,label,total_requests,successful_transactions,idempotent_replays,expected_rejections_409,unexpected_4xx,http_5xx,network_errors,failed_requests,elapsed_seconds,requests_per_second,min_ms,avg_ms,median_ms,p90_ms,p95_ms,p99_ms,max_ms,integrity_passed,integrity_notes
+A_baseline_50tx,baseline,50,50,0,0,0,0,0,0,2.4,20.84,103.08,221.47,215.67,332.5,342.81,401.77,431.96,True,All PostgreSQL invariants passed
+B_normal_load_500tx,baseline,500,500,0,0,0,0,0,0,29.599,16.89,182.18,848.63,713.33,1520.4,1897.76,2439.67,3282.62,True,All PostgreSQL invariants passed
+C_high_concurrency_100sim,baseline,100,100,0,0,0,0,0,0,6.98,14.33,1319.21,3544.19,3212.8,5800.05,6196.43,6391.06,6471.25,True,All PostgreSQL invariants passed
+D_duplicate_idempotency_50req,baseline,50,50,40,0,0,0,0,0,3.163,15.81,303.04,1067.18,959.3,1712.8,2024.05,2523.66,2870.67,True,All PostgreSQL invariants passed
+E_inventory_contention,baseline,50,12,0,38,0,0,0,0,3.245,15.41,765.09,1788.2,1691.07,2652.19,2824.42,3195.89,3197.09,True,All PostgreSQL invariants passed
+F_service_failure,baseline,6,0,0,6,0,6,0,0,16.72,0.36,37.25,226.83,268.15,336.57,340.8,344.18,345.02,True,3x HTTP 503 SERVICE_UNAVAILABLE + 3x HTTP 504 GATEWAY_TIMEOUT verified

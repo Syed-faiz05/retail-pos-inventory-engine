@@ -1,0 +1,49 @@
+services:
+  - type: web
+    name: retail-pos-transaction-engine
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/transaction-engine/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    preDeployCommand: cd /app/backend/transaction-engine && alembic upgrade head
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: info
+      - key: WEB_CONCURRENCY
+        value: "2"
+      - key: DB_POOL_SIZE
+        value: "5"
+      - key: DB_MAX_OVERFLOW
+        value: "5"
+      - key: DATABASE_URL
+        sync: false
+      - key: INTERNAL_API_TOKEN
+        sync: false
+
+  - type: web
+    name: retail-pos-api-gateway
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/api-gateway/Dockerfile
+    dockerContext: ./backend/api-gateway
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: info
+      - key: ENGINE_REQUEST_TIMEOUT_MS
+        value: "10000"
+      - key: RATE_LIMIT_WINDOW_MS
+        value: "60000"
+      - key: RATE_LIMIT_MAX_REQUESTS
+        value: "600"
+      - key: TRANSACTION_ENGINE_URL
+        sync: false
+      - key: ENGINE_INTERNAL_TOKEN
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
