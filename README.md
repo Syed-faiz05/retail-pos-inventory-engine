@@ -140,6 +140,27 @@ See [load-testing/PERFORMANCE_REPORT.md](load-testing/PERFORMANCE_REPORT.md) and
 
 ---
 
+## Dashboard Screenshots
+
+Live React + TypeScript Operations Console connected to the Express Gateway -> FastAPI Engine -> PostgreSQL 16 stack:
+
+### Operations Overview (`/`)
+![Operations Overview](docs/screenshots/overview.png)
+
+### POS Terminal Monitoring (`/terminals`)
+![POS Terminal Monitoring](docs/screenshots/terminals.png)
+
+### Inventory & Catalog Management (`/inventory`)
+![Inventory & Catalog Management](docs/screenshots/inventory.png)
+
+### Order Management (`/orders`)
+![Order Management](docs/screenshots/orders.png)
+
+### Retail & Synchronization Analytics (`/analytics`)
+![Retail & Synchronization Analytics](docs/screenshots/analytics.png)
+
+---
+
 ## Local Quick Start (Docker Compose + Dashboard)
 
 ```bash

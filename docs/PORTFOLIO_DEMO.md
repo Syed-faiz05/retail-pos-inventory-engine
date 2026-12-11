@@ -30,4 +30,19 @@ Creates synthetic retail data strictly through the Node.js API Gateway:
 4. **Concurrency & Idempotency Proof (60s):**
    - Walk through [order_service.py](../backend/transaction-engine/app/services/order_service.py) (`INSERT ... ON CONFLICT` idempotency + sorted `SELECT ... FOR UPDATE OF inventory` deadlock prevention) and the verified benchmark results in [load-testing/PERFORMANCE_REPORT.md](../load-testing/PERFORMANCE_REPORT.md).
 
-*(Note: Live browser screenshots should be captured directly from your browser once the dashboard is opened at `http://127.0.0.1:5173/` or your deployed Vercel URL.)*
+## Dashboard Screenshots
+
+### Operations Overview (`/`)
+![Operations Overview](screenshots/overview.png)
+
+### POS Terminal Monitoring (`/terminals`)
+![POS Terminal Monitoring](screenshots/terminals.png)
+
+### Inventory & Catalog Management (`/inventory`)
+![Inventory & Catalog Management](screenshots/inventory.png)
+
+### Order Management (`/orders`)
+![Order Management](screenshots/orders.png)
+
+### Retail & Synchronization Analytics (`/analytics`)
+![Retail & Synchronization Analytics](screenshots/analytics.png)
